@@ -16,8 +16,8 @@ Data&nbsp;scientist / Particle&nbsp;physicist / Computer&nbsp;nerd / Scifi&nbsp;
 [PGP Public Key](https://ben.land/benland100.pub)
 
 **Check out my:**
+[BeeLog](https://ben.land/beelog/) /
 [Deep Sky](https://ben.land/deepsky/) /
 [Photography](https://ben.land/photos/) /
 [Astrophotography](https://ben.land/astro/) /
-[Earth](https://ben.land/earth/) /
-[BeeLog](https://ben.land/beecam/)
+[Earth](https://ben.land/earth/)
