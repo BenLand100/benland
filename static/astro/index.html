@@ -360,8 +360,44 @@
       transition: transform 0.45s ease;
     }
 
+    .gallery-media img.gallery-slide-next {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .gallery-media img.gallery-slide-next.is-visible {
+      opacity: 1;
+    }
+
     .gallery-card:hover .gallery-media img {
       transform: scale(1.03);
+    }
+
+    .gallery-caption {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      max-width: calc(100% - 20px);
+      padding: 0.22rem 0.6rem;
+      font-size: 0.75rem;
+      color: var(--text-strong);
+      background: rgba(30, 34, 41, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .gallery-caption.is-visible {
+      opacity: 1;
     }
 
     .gallery-badge {
@@ -749,15 +785,18 @@
 
       <div class="gallery-grid">
         <article class="gallery-card">
-          <div class="gallery-media">
+          <div class="gallery-media" id="deepsky-media">
             <img
+              class="gallery-slide-base"
               src="img/preview-rosette.webp"
               alt="Rosette Nebula (Sh2-275) captured in deep space with glowing red hydrogen and blue oxygen regions"
               width="1024"
               height="684"
               fetchpriority="high"
             >
+            <img class="gallery-slide-next" alt="" aria-hidden="true">
             <span class="gallery-badge">Interactive 3D Sky Map</span>
+            <span class="gallery-caption" aria-hidden="true"></span>
           </div>
           <div class="gallery-body">
             <h2>Deep-Sky 3D Gallery</h2>
@@ -777,15 +816,18 @@
         </article>
 
         <article class="gallery-card gallery-card--immich">
-          <div class="gallery-media">
+          <div class="gallery-media" id="immich-media">
             <img
+              class="gallery-slide-base"
               src="img/dual-rigs-twilight.webp"
               alt="Stellarvue SVX140T on an EQ6-R Pro mount in the foreground and Askar FRA300 Pro on a ZWO AM3N behind it under a twilight sky"
               width="1400"
               height="933"
               fetchpriority="high"
             >
+            <img class="gallery-slide-next" alt="" aria-hidden="true">
             <span class="gallery-badge">Immich Photo Album</span>
+            <span class="gallery-caption" aria-hidden="true"></span>
           </div>
           <div class="gallery-body">
             <h2>General Astro &amp; Misc Gallery</h2>
@@ -1072,5 +1114,168 @@
     <hr>
     Copyright 2020-2026 Benjamin J. Land
   </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      const CONFIG = {
+        cycleMs: 4250,
+        deepskyBase: 'https://ben.land/deepsky',
+        immichBase: 'https://immich.ben.land',
+        // Swap this share key to pull preview slides from a different shared Immich album:
+        immichShareKey: 'C0HEi5rSDIGh38n8l3MGSIBTWWiMLH8QgzF-V-IqPn5E6aDfskwJT8bKreeBRYKCFgs',
+      };
+
+      function shuffle(list) {
+        const arr = list.slice();
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+      }
+
+      function parseCsvLine(line) {
+        const cols = [];
+        let cur = '';
+        let inQuotes = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === '"') {
+            if (inQuotes && line[i + 1] === '"') {
+              cur += '"';
+              i++;
+            } else {
+              inQuotes = !inQuotes;
+            }
+          } else if (ch === ',' && !inQuotes) {
+            cols.push(cur);
+            cur = '';
+          } else {
+            cur += ch;
+          }
+        }
+        cols.push(cur);
+        return cols;
+      }
+
+      function startCardCycler(containerId, items, initialDelayMs) {
+        if (!items.length) return;
+        const wrap = document.getElementById(containerId);
+        if (!wrap) return;
+
+        const baseImg = wrap.querySelector('.gallery-slide-base');
+        const nextImg = wrap.querySelector('.gallery-slide-next');
+        const caption = wrap.querySelector('.gallery-caption');
+        let deck = shuffle(items);
+        let index = 0;
+        let busy = false;
+
+        async function advance() {
+          if (busy || document.hidden) return;
+          busy = true;
+          try {
+            if (index >= deck.length) {
+              deck = shuffle(items);
+              index = 0;
+            }
+            const item = deck[index++];
+            const preload = new Image();
+            preload.decoding = 'async';
+            preload.src = item.src;
+            await preload.decode();
+
+            nextImg.src = item.src;
+            // Force layout before triggering opacity transition
+            void nextImg.offsetWidth;
+            nextImg.classList.add('is-visible');
+
+            if (caption) {
+              if (item.label) {
+                caption.textContent = item.label;
+                caption.classList.add('is-visible');
+              } else {
+                caption.classList.remove('is-visible');
+              }
+            }
+
+            setTimeout(() => {
+              baseImg.src = item.src;
+              if (item.label) baseImg.alt = item.label;
+              nextImg.classList.remove('is-visible');
+              busy = false;
+            }, 500);
+          } catch (_) {
+            busy = false;
+          }
+        }
+
+        setTimeout(() => {
+          advance();
+          setInterval(advance, CONFIG.cycleMs);
+        }, initialDelayMs);
+      }
+
+      async function loadDeepskyItems() {
+        const res = await fetch(`${CONFIG.deepskyBase}/live_images.csv`);
+        if (!res.ok) return [];
+        const text = await res.text();
+        const lines = text.trim().split(/\r?\n/);
+        if (lines.length < 2) return [];
+
+        const headers = parseCsvLine(lines[0]);
+        const fileIdx = headers.indexOf('file');
+        const catIdx = headers.indexOf('catalog_identifier');
+        const nameIdx = headers.indexOf('common_name');
+        if (fileIdx === -1) return [];
+
+        const items = [];
+        for (let i = 1; i < lines.length; i++) {
+          if (!lines[i].trim()) continue;
+          const cols = parseCsvLine(lines[i]);
+          const file = (cols[fileIdx] || '').trim();
+          if (!file) continue;
+          const stem = file.replace(/^images\//, '').replace(/\.[^.]+$/, '');
+          const cat = catIdx !== -1 ? (cols[catIdx] || '').trim() : '';
+          const name = nameIdx !== -1 ? (cols[nameIdx] || '').trim() : '';
+          const label = name && cat && !name.includes(cat) ? `${cat} · ${name}` : (name || cat);
+          items.push({
+            src: `${CONFIG.deepskyBase}/thumbs/${encodeURIComponent(stem)}.jpg`,
+            label,
+          });
+        }
+        return items;
+      }
+
+      async function loadImmichItems() {
+        const key = encodeURIComponent(CONFIG.immichShareKey);
+        const res = await fetch(`${CONFIG.immichBase}/api/shared-links/me?key=${key}`);
+        if (!res.ok) return [];
+        const data = await res.json();
+        const assets = (data && data.album && Array.isArray(data.album.assets)) ? data.album.assets : [];
+        return assets
+          .filter((a) => a && a.id && a.type === 'IMAGE')
+          .map((a) => {
+            const desc = a.exifInfo && a.exifInfo.description ? a.exifInfo.description.trim() : '';
+            const label = desc.split(/\r?\n/)[0].slice(0, 60);
+            return {
+              src: `${CONFIG.immichBase}/api/assets/${encodeURIComponent(a.id)}/thumbnail?size=preview&key=${key}`,
+              label,
+            };
+          });
+      }
+
+      loadDeepskyItems()
+        .then((items) => startCardCycler('deepsky-media', items, 2000))
+        .catch(() => {});
+
+      loadImmichItems()
+        .then((items) => startCardCycler('immich-media', items, 4125))
+        .catch(() => {});
+    })();
+  </script>
 </body>
 </html>
