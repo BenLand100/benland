@@ -21,3 +21,5 @@ Data&nbsp;scientist / Particle&nbsp;physicist / Computer&nbsp;nerd / Scifi&nbsp;
 [Photography](https://ben.land/photos/) /
 [Astrophotography](https://ben.land/astro/) /
 [Earth](https://ben.land/earth/)
+
+**Read about some of the things I do ---**

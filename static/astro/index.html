@@ -1055,7 +1055,11 @@
         </p>
       </div>
 
-      <ul class="post-list" role="list">
+      <ul class="post-list" id="astro-post-list" role="list">
+        <li>
+          <a href="https://ben.land/post/2026/12/05/simulating-telescope-chroma-flat-field-artifacts/">Simulating a Newtonian telescope with Chroma to debug flat-field artifacts</a>
+          <span class="date">2026/12/05</span>
+        </li>
         <li>
           <a href="https://ben.land/post/2026/08/22/ekos-indi-dual-rigs/">Operating two astrophotography rigs from one machine with EKOS+INDI</a>
           <span class="date">2026/08/22</span>
@@ -1088,6 +1092,47 @@
   <script>
     (function () {
       'use strict';
+
+      async function loadAstroPosts() {
+        const list = document.getElementById('astro-post-list');
+        if (!list) return;
+        const res = await fetch('/categories/astrophotography/index.xml');
+        if (!res.ok) return;
+        const xml = new DOMParser().parseFromString(await res.text(), 'application/xml');
+        const items = Array.from(xml.querySelectorAll('channel > item'));
+        if (!items.length) return;
+
+        const frag = document.createDocumentFragment();
+        for (const item of items) {
+          const title = (item.querySelector('title')?.textContent || '').trim();
+          const link = (item.querySelector('link')?.textContent || '').trim();
+          const pubDate = (item.querySelector('pubDate')?.textContent || '').trim();
+          if (!title || !link) continue;
+
+          const li = document.createElement('li');
+          const a = document.createElement('a');
+          a.href = link;
+          a.textContent = title;
+          li.appendChild(a);
+
+          const d = new Date(pubDate);
+          if (!Number.isNaN(d.getTime())) {
+            const span = document.createElement('span');
+            span.className = 'date';
+            const yyyy = d.getUTCFullYear();
+            const mm = String(d.getUTCMonth() + 1).padStart(2, '0');
+            const dd = String(d.getUTCDate()).padStart(2, '0');
+            span.textContent = `${yyyy}/${mm}/${dd}`;
+            li.appendChild(span);
+          }
+          frag.appendChild(li);
+        }
+        if (frag.childNodes.length) {
+          list.replaceChildren(frag);
+        }
+      }
+
+      loadAstroPosts().catch(() => {});
 
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
