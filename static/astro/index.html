@@ -365,7 +365,7 @@
       inset: 0;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.45s ease, transform 0.45s ease;
+      transition: opacity 0.9s ease, transform 0.45s ease;
     }
 
     .gallery-media img.gallery-slide-next.is-visible {
@@ -429,27 +429,9 @@
     }
 
     .gallery-body p {
-      margin: 0;
+      margin: 0 0 0.4rem;
       color: var(--text-secondary);
       font-size: 0.95rem;
-    }
-
-    .pill-list {
-      list-style: none;
-      margin: 0.2rem 0 0.5rem;
-      padding: 0;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-    }
-
-    .pill-list li {
-      font-size: 0.78rem;
-      color: var(--text-secondary);
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 999px;
-      padding: 0.2rem 0.6rem;
     }
 
     .cta-link {
@@ -803,12 +785,6 @@
             <p>
               Explore over 270 plate-solved deep-sky images projected onto an interactive 3D celestial sphere. Pan and zoom the night sky to compare true angular scales, toggle DSO catalog overlays, filter by telescope or camera, and inspect full-resolution frames.
             </p>
-            <ul class="pill-list" role="list">
-              <li>Galaxies</li>
-              <li>Emission &amp; Planetary Nebulae</li>
-              <li>Supernova Remnants</li>
-              <li>Star Clusters</li>
-            </ul>
             <a class="cta-link" href="https://ben.land/deepsky/">
               Launch 3D Deep-Sky Gallery <span class="cta-arrow" aria-hidden="true">&rarr;</span>
             </a>
@@ -834,12 +810,6 @@
             <p>
               Everything that doesn't belong on a plate-solved deep-sky map: the Moon, planets, comets, auroras, wide-field nightscapes, telescope &amp; rig photos, and other space-adjacent captures.
             </p>
-            <ul class="pill-list" role="list">
-              <li>Moon &amp; Planets</li>
-              <li>Auroras &amp; Wide-Field</li>
-              <li>Telescopes &amp; Rigs</li>
-              <li>Space-Adjacent</li>
-            </ul>
             <a class="cta-link cta-link--blue" href="https://immich.ben.land/share/C0HEi5rSDIGh38n8l3MGSIBTWWiMLH8QgzF-V-IqPn5E6aDfskwJT8bKreeBRYKCFgs">
               Open Immich Gallery <span class="cta-arrow" aria-hidden="true">&rarr;</span>
             </a>
@@ -1122,7 +1092,7 @@
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
       const CONFIG = {
-        cycleMs: 4250,
+        cycleMs: 8500,
         deepskyBase: 'https://ben.land/deepsky',
         immichBase: 'https://immich.ben.land',
         // Swap this share key to pull preview slides from a different shared Immich album:
@@ -1207,14 +1177,15 @@
               if (item.label) baseImg.alt = item.label;
               nextImg.classList.remove('is-visible');
               busy = false;
-            }, 500);
+            }, 950);
           } catch (_) {
             busy = false;
           }
         }
 
+        // Immediately show a random image on load, then cycle on a staggered interval
+        advance();
         setTimeout(() => {
-          advance();
           setInterval(advance, CONFIG.cycleMs);
         }, initialDelayMs);
       }
@@ -1252,28 +1223,65 @@
 
       async function loadImmichItems() {
         const key = encodeURIComponent(CONFIG.immichShareKey);
-        const res = await fetch(`${CONFIG.immichBase}/api/shared-links/me?key=${key}`);
-        if (!res.ok) return [];
-        const data = await res.json();
-        const assets = (data && data.album && Array.isArray(data.album.assets)) ? data.album.assets : [];
-        return assets
-          .filter((a) => a && a.id && a.type === 'IMAGE')
-          .map((a) => {
-            const desc = a.exifInfo && a.exifInfo.description ? a.exifInfo.description.trim() : '';
-            const label = desc.split(/\r?\n/)[0].slice(0, 60);
-            return {
+        const meRes = await fetch(`${CONFIG.immichBase}/api/shared-links/me?key=${key}`);
+        if (!meRes.ok) return [];
+        const data = await meRes.json();
+
+        // Fallback for Immich versions that return album.assets inline
+        const inlineAssets = (data && data.album && Array.isArray(data.album.assets)) ? data.album.assets : [];
+        if (inlineAssets.length) {
+          return inlineAssets
+            .filter((a) => a && a.id && a.type === 'IMAGE')
+            .map((a) => ({
               src: `${CONFIG.immichBase}/api/assets/${encodeURIComponent(a.id)}/thumbnail?size=preview&key=${key}`,
-              label,
-            };
-          });
+              label: '',
+            }));
+        }
+
+        // Immich v2 timeline bucket API for shared albums
+        const albumId = data && data.album && data.album.id;
+        if (!albumId) return [];
+
+        const bucketsRes = await fetch(
+          `${CONFIG.immichBase}/api/timeline/buckets?albumId=${encodeURIComponent(albumId)}&key=${key}`
+        );
+        if (!bucketsRes.ok) return [];
+        const buckets = await bucketsRes.json();
+        if (!Array.isArray(buckets) || !buckets.length) return [];
+
+        // Sample up to 6 random buckets for fast startup and wide variety across the album
+        const chosen = shuffle(buckets).slice(0, 6);
+        const results = await Promise.all(
+          chosen.map((b) =>
+            fetch(
+              `${CONFIG.immichBase}/api/timeline/bucket?albumId=${encodeURIComponent(albumId)}&timeBucket=${encodeURIComponent(b.timeBucket)}&key=${key}`
+            )
+              .then((r) => (r.ok ? r.json() : null))
+              .catch(() => null)
+          )
+        );
+
+        const items = [];
+        for (const bucket of results) {
+          if (!bucket || !Array.isArray(bucket.id)) continue;
+          const isImage = Array.isArray(bucket.isImage) ? bucket.isImage : [];
+          for (let i = 0; i < bucket.id.length; i++) {
+            if (isImage.length && !isImage[i]) continue;
+            items.push({
+              src: `${CONFIG.immichBase}/api/assets/${encodeURIComponent(bucket.id[i])}/thumbnail?size=preview&key=${key}`,
+              label: '',
+            });
+          }
+        }
+        return items;
       }
 
       loadDeepskyItems()
-        .then((items) => startCardCycler('deepsky-media', items, 2000))
+        .then((items) => startCardCycler('deepsky-media', items, 0))
         .catch(() => {});
 
       loadImmichItems()
-        .then((items) => startCardCycler('immich-media', items, 4125))
+        .then((items) => startCardCycler('immich-media', items, CONFIG.cycleMs / 2))
         .catch(() => {});
     })();
   </script>
