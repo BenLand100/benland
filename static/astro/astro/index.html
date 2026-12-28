@@ -1,0 +1,1076 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Astrophotography | ben.land</title>
+  <meta name="description" content="Ben Land's astrophotography hub — explore the interactive 3D deep-sky gallery, browse general astro and solar system photos, and see the dual-rig imaging equipment.">
+  <link rel="canonical" href="https://ben.land/astro/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ben.land">
+  <meta property="og:title" content="Astrophotography | ben.land">
+  <meta property="og:description" content="Deep-sky 3D sky map, general astrophotography gallery, dual-rig equipment, and write-ups from the Philadelphia suburbs.">
+  <meta property="og:url" content="https://ben.land/astro/">
+  <meta property="og:image" content="https://ben.land/astro/img/dual-rigs-twilight.webp">
+  <meta property="og:image:width" content="1400">
+  <meta property="og:image:height" content="933">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Astrophotography | ben.land">
+  <meta name="twitter:description" content="Deep-sky 3D sky map, general astrophotography gallery, dual-rig equipment, and write-ups.">
+  <meta name="twitter:image" content="https://ben.land/astro/img/dual-rigs-twilight.webp">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-9LH6TXZN0X"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-9LH6TXZN0X');
+  </script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --basecolor: #4da8d4;
+      --header-bg: #0272a8;
+      --bg: #1e2229;
+      --bg-elevated: #262c38;
+      --bg-card: #2a3140;
+      --bg-card-hover: #31394a;
+      --border: rgba(214, 212, 207, 0.12);
+      --border-strong: rgba(77, 168, 212, 0.45);
+      --accent: #4da8d4;
+      --accent-hover: #7cc4e6;
+      --accent-soft: rgba(77, 168, 212, 0.15);
+      --accent-border: rgba(77, 168, 212, 0.45);
+      --text: #d6d4cf;
+      --text-strong: #eceae5;
+      --text-secondary: #b6b8be;
+      --text-muted: #9398a3;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 8px;
+      --max-width: 1120px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.6;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background:
+        radial-gradient(ellipse 80% 45% at 15% 0%, rgba(2, 114, 168, 0.18), transparent 65%),
+        radial-gradient(ellipse 60% 40% at 88% 10%, rgba(77, 168, 212, 0.1), transparent 60%),
+        var(--bg);
+      color: var(--text);
+    }
+
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    .skip-link:focus-visible {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 1000;
+      padding: 10px 16px;
+      background: var(--bg-card);
+      color: var(--accent);
+      border: 2px solid var(--accent);
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+    }
+
+    ::selection {
+      background: color-mix(in srgb, var(--basecolor) 28%, transparent);
+    }
+
+    :where(a:any-link, button):focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+
+    /* ── Header / Top Nav (matching ben.land) ────────────── */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      background: var(--header-bg);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.18);
+    }
+
+    .header-inner {
+      padding: 0 0.75rem;
+      min-height: 2.35rem;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 2.2rem;
+      color: #ffffff;
+      padding-right: 0.5rem;
+      white-space: nowrap;
+    }
+
+    .brand a {
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .brand a:hover {
+      opacity: 0.85;
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .brand-sep {
+      color: rgba(255, 255, 255, 0.55);
+      font-weight: 400;
+      font-size: 1.05rem;
+    }
+
+    .brand-sub {
+      color: rgba(255, 255, 255, 0.9);
+      font-weight: 500;
+      font-size: 1.05rem;
+    }
+
+    .site-nav {
+      flex: 1;
+    }
+
+    .site-nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0;
+    }
+
+    .site-nav li {
+      display: flex;
+    }
+
+    .site-nav a {
+      display: inline-flex;
+      align-items: center;
+      color: rgba(255, 255, 255, 0.82);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 400;
+      line-height: 2.2rem;
+      padding: 0 0.55rem;
+      white-space: nowrap;
+      transition: color 0.15s ease;
+    }
+
+    .site-nav a:hover {
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .site-header :where(a:any-link):focus-visible {
+      outline-color: #ffffff;
+    }
+
+    /* ── Main Container ──────────────────────────────────── */
+    main {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: clamp(1.75rem, 4vw, 3.25rem) clamp(1rem, 3vw, 2rem) 4rem;
+    }
+
+    section[id] {
+      scroll-margin-top: 5rem;
+    }
+
+    @media (max-width: 640px) {
+      .header-inner {
+        padding: 0.2rem 0.75rem;
+        gap: 0 0.25rem;
+      }
+      .site-nav a {
+        font-size: 0.88rem;
+        padding: 0 0.4rem;
+      }
+      section[id] {
+        scroll-margin-top: 6rem;
+      }
+    }
+
+    section + section {
+      margin-top: clamp(3rem, 6vw, 4.75rem);
+    }
+
+    .section-header {
+      margin-bottom: 1.5rem;
+    }
+
+    .eyebrow {
+      margin: 0 0 0.4rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 1.4rem + 2.4vw, 3.1rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--text-strong);
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(1.45rem, 1.2rem + 1vw, 2rem);
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+      color: var(--text-strong);
+    }
+
+    h3 {
+      margin: 0;
+      font-size: clamp(1.1rem, 1rem + 0.35vw, 1.3rem);
+      line-height: 1.3;
+      color: var(--text-strong);
+    }
+
+    .lead {
+      margin: 0.85rem 0 0;
+      font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      color: var(--text-secondary);
+    }
+
+    .section-desc {
+      margin: 0.45rem 0 0;
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+    }
+
+    /* ── Gallery Routing Cards ───────────────────────────── */
+    .gallery-grid {
+      margin-top: 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+      gap: 1.5rem;
+    }
+
+    .gallery-card {
+      position: relative;
+      container-type: inline-size;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .gallery-card:has(.cta-link:focus-visible) {
+      border-color: var(--accent);
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent-border);
+      box-shadow: 0 18px 36px -22px rgba(2, 114, 168, 0.55);
+    }
+
+    .gallery-card--immich:hover {
+      border-color: var(--accent-border);
+      box-shadow: 0 18px 36px -22px rgba(2, 114, 168, 0.55);
+    }
+
+    .gallery-media {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #171b22;
+    }
+
+    .gallery-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s ease;
+    }
+
+    .gallery-card:hover .gallery-media img {
+      transform: scale(1.03);
+    }
+
+    .gallery-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 0.28rem 0.65rem;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      border-radius: 999px;
+      background: rgba(30, 34, 41, 0.86);
+      border: 1px solid var(--accent-border);
+      color: #8ad4f5;
+      backdrop-filter: blur(8px);
+    }
+
+    .gallery-card--immich .gallery-badge {
+      border-color: var(--accent-border);
+      color: #8ad4f5;
+    }
+
+    .gallery-body {
+      padding: 1.35rem 1.4rem 1.45rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 0.65rem;
+    }
+
+    .gallery-body p {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    .pill-list {
+      list-style: none;
+      margin: 0.2rem 0 0.5rem;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .pill-list li {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 999px;
+      padding: 0.2rem 0.6rem;
+    }
+
+    .cta-link {
+      margin-top: auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-block-size: 44px;
+      padding: 0.65rem 1.15rem;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      background: var(--header-bg);
+      color: #ffffff;
+      border: 1px solid rgba(77, 168, 212, 0.55);
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .cta-link::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+
+    .cta-link:hover,
+    .gallery-card:hover .cta-link {
+      background: #0384c2;
+      color: #ffffff;
+      border-color: var(--accent-hover);
+    }
+
+    .cta-link--blue {
+      background: var(--accent-soft);
+      color: #8ad4f5;
+      border-color: var(--accent-border);
+    }
+
+    .cta-link--blue:hover,
+    .gallery-card:hover .cta-link--blue {
+      background: rgba(77, 168, 212, 0.26);
+      color: #e0f2fe;
+      border-color: var(--accent-hover);
+    }
+
+    .cta-arrow {
+      display: inline-block;
+      transition: transform 0.15s ease;
+    }
+
+    .cta-link:hover .cta-arrow,
+    .gallery-card:hover .cta-arrow {
+      transform: translateX(3px);
+    }
+
+    /* ── Primary Rigs ────────────────────────────────────── */
+    .rigs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+      gap: 1.5rem;
+    }
+
+    .rig-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .rig-photo {
+      aspect-ratio: 1 / 1;
+      background: #171b22;
+      overflow: hidden;
+    }
+
+    .rig-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 45%;
+      display: block;
+    }
+
+    .rig-content {
+      padding: 1.35rem 1.4rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      flex: 1;
+    }
+
+    .rig-role {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .rig-summary {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+    }
+
+    .spec-list {
+      margin: 0.25rem 0 0;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: max-content 1fr;
+      gap: 0.45rem 0.9rem;
+      font-size: 0.9rem;
+    }
+
+    .spec-list dt {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .spec-list dd {
+      margin: 0;
+      color: var(--text);
+    }
+
+    /* ── Equipment Inventory ─────────────────────────────── */
+    .gear-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 295px), 1fr));
+      gap: 1.25rem;
+    }
+
+    .gear-group {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.3rem 1.35rem;
+    }
+
+    .gear-group h3 {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding-bottom: 0.75rem;
+      margin-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 1.08rem;
+    }
+
+    .gear-icon {
+      width: 18px;
+      height: 18px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .gear-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .gear-item-name {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      font-weight: 600;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      padding: 0.12rem 0.45rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
+
+    .tag--muted {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-secondary);
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .gear-item-note {
+      margin: 0.2rem 0 0;
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* ── Field & History Photo Strip ─────────────────────── */
+    .photo-strip {
+      margin-top: 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+      gap: 1.25rem;
+    }
+
+    .photo-card {
+      margin: 0;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 4.5;
+      object-fit: cover;
+      object-position: center 45%;
+      display: block;
+      background: #171b22;
+    }
+
+    .photo-card figcaption {
+      padding: 0.75rem 0.95rem;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    /* ── Blog Posts (matching ben.land ul.post-list) ─────── */
+    ul.post-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    ul.post-list li {
+      display: flex;
+      gap: 1em;
+      align-items: center;
+      padding: 0.45em 0;
+      border-bottom: 2px solid var(--bg-card);
+    }
+
+    ul.post-list li:last-child {
+      border-bottom: none;
+    }
+
+    ul.post-list li a {
+      flex: 1;
+      color: var(--basecolor);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    ul.post-list li a:hover {
+      text-decoration: underline;
+    }
+
+    span.date {
+      margin-left: auto;
+      white-space: nowrap;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      display: inline-block;
+    }
+
+    /* ── Footer (matching ben.land) ──────────────────────── */
+    .site-footer {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 0 2rem;
+      text-align: center;
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+
+    .site-footer hr {
+      border: 0;
+      border-top: 1px solid var(--basecolor);
+      margin: 0 0 1rem;
+    }
+
+    @media (pointer: coarse) {
+      .site-nav a {
+        min-block-size: 44px;
+        display: inline-flex;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <a href="https://ben.land/">ben.land</a>
+        <span class="brand-sep" aria-hidden="true">/</span>
+        <span class="brand-sub">astro</span>
+      </div>
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="#galleries">Galleries</a></li>
+          <li><a href="#primary-rigs">Primary Rigs</a></li>
+          <li><a href="#equipment">Equipment</a></li>
+          <li><a href="#writing">Blog Posts</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section id="galleries">
+      <div class="section-header">
+        <p class="eyebrow">Backyard Astrophotography</p>
+        <h1>Ben's Astrophotography</h1>
+        <p class="lead">
+          Deep-sky nebulae, galaxies, planets, auroras, and the equipment capturing them from the light-polluted Philadelphia suburbs. Choose a gallery below depending on what you'd like to explore.
+        </p>
+      </div>
+
+      <div class="gallery-grid">
+        <article class="gallery-card">
+          <div class="gallery-media">
+            <img
+              src="img/preview-rosette.webp"
+              alt="Rosette Nebula (Sh2-275) captured in deep space with glowing red hydrogen and blue oxygen regions"
+              width="1024"
+              height="684"
+              fetchpriority="high"
+            >
+            <span class="gallery-badge">Interactive 3D Sky Map</span>
+          </div>
+          <div class="gallery-body">
+            <h2>Deep-Sky 3D Gallery</h2>
+            <p>
+              Explore over 270 plate-solved deep-sky images projected onto an interactive 3D celestial sphere. Pan and zoom the night sky to compare true angular scales, toggle DSO catalog overlays, filter by telescope or camera, and inspect full-resolution frames.
+            </p>
+            <ul class="pill-list" role="list">
+              <li>Galaxies</li>
+              <li>Emission &amp; Planetary Nebulae</li>
+              <li>Supernova Remnants</li>
+              <li>Star Clusters</li>
+            </ul>
+            <a class="cta-link" href="https://ben.land/deepsky/">
+              Launch 3D Deep-Sky Gallery <span class="cta-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="gallery-card gallery-card--immich">
+          <div class="gallery-media">
+            <img
+              src="img/dual-rigs-twilight.webp"
+              alt="Stellarvue SVX140T on an EQ6-R Pro mount in the foreground and Askar FRA300 Pro on a ZWO AM3N behind it under a twilight sky"
+              width="1400"
+              height="933"
+              fetchpriority="high"
+            >
+            <span class="gallery-badge">Immich Photo Album</span>
+          </div>
+          <div class="gallery-body">
+            <h2>General Astro &amp; Misc Gallery</h2>
+            <p>
+              Everything that doesn't belong on a plate-solved deep-sky map: the Moon, planets, comets, auroras, wide-field nightscapes, telescope &amp; rig photos, and other space-adjacent captures.
+            </p>
+            <ul class="pill-list" role="list">
+              <li>Moon &amp; Planets</li>
+              <li>Auroras &amp; Wide-Field</li>
+              <li>Telescopes &amp; Rigs</li>
+              <li>Space-Adjacent</li>
+            </ul>
+            <a class="cta-link cta-link--blue" href="https://immich.ben.land/share/C0HEi5rSDIGh38n8l3MGSIBTWWiMLH8QgzF-V-IqPn5E6aDfskwJT8bKreeBRYKCFgs">
+              Open Immich Gallery <span class="cta-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="primary-rigs">
+      <div class="section-header">
+        <p class="eyebrow">Active Imaging Setups</p>
+        <h2>Two Primary Rigs</h2>
+        <p class="section-desc">
+          Both rigs run simultaneously from a single Gentoo Linux N100 Mini PC via one shared INDI server and two KStars/EKOS instances — covered in detail in <a href="https://ben.land/post/2026/08/22/ekos-indi-dual-rigs/">the dual-rig EKOS+INDI write-up</a>.
+        </p>
+      </div>
+
+      <div class="rigs-grid">
+        <article class="rig-card">
+          <div class="rig-photo">
+            <img
+              src="img/svx140t-twilight.webp"
+              alt="Stellarvue SVX140T apochromatic refractor mounted on a white Sky-Watcher EQ6-R Pro under twilight stars"
+              width="800"
+              height="1200"
+              loading="lazy"
+            >
+          </div>
+          <div class="rig-content">
+            <span class="rig-role">Primary Rig 1 &middot; High-Resolution Deep-Sky</span>
+            <h3>Stellarvue SVX140T on EQ6-R Pro</h3>
+            <p class="rig-summary">
+              My main long-focal-length refractor setup for galaxies, compact nebulae, and high-detail narrowband &amp; LRGB imaging, replacing the older Quattro 200P Newtonian as the primary heavy rig.
+            </p>
+            <dl class="spec-list">
+              <dt>Optics</dt>
+              <dd>Stellarvue SVX140T (140mm APO triplet) with Stellarvue 0.8&times; reducer (-RX, 750mm @ f/5.4) or flattener (-X, 925mm @ f/6.7)</dd>
+              <dt>Mount</dt>
+              <dd>Sky-Watcher EQ6-R Pro</dd>
+              <dt>Camera</dt>
+              <dd>ZWO ASI2600MM Pro (monochrome)</dd>
+              <dt>Filters</dt>
+              <dd>ZWO EFW with Antlia Dark LRGB &amp; EDGE 4.5nm SHO</dd>
+              <dt>Control</dt>
+              <dd>ZWO EAF, guide scope &amp; ZWO guide camera</dd>
+            </dl>
+          </div>
+        </article>
+
+        <article class="rig-card">
+          <div class="rig-photo">
+            <img
+              src="img/askar-fra300-am3n.webp"
+              alt="Askar FRA300 Pro white and red refractor mounted on a ZWO AM3N harmonic drive mount with red ZWO ASI2600MC Pro camera and guide scope"
+              width="900"
+              height="1200"
+              loading="lazy"
+            >
+          </div>
+          <div class="rig-content">
+            <span class="rig-role">Primary Rig 2 &middot; Wide-Field &amp; Portable</span>
+            <h3>Askar FRA300 Pro on ZWO AM3N</h3>
+            <p class="rig-summary">
+              A flat-field Petzval astrograph paired with a compact harmonic-drive mount — quick to deploy, forgiving on focus and backspacing, and ideal for sweeping nebulae and large galaxy fields.
+            </p>
+            <dl class="spec-list">
+              <dt>Optics</dt>
+              <dd>Askar FRA300 Pro (60mm, 300mm f/5 quintuplet Petzval)</dd>
+              <dt>Mount</dt>
+              <dd>ZWO AM3N harmonic-drive equatorial</dd>
+              <dt>Camera</dt>
+              <dd>ZWO ASI2600MC Pro (one-shot color)</dd>
+              <dt>Filters</dt>
+              <dd>Broadband UV/IR or Antlia ALP-T 5nm H&alpha;+OIII dualband</dd>
+              <dt>Control</dt>
+              <dd>ZWO EAF, 30mm f/5 guide scope &amp; ZWO guide camera</dd>
+            </dl>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="equipment">
+      <div class="section-header">
+        <p class="eyebrow">Full Gear List</p>
+        <h2>Equipment &amp; Software</h2>
+        <p class="section-desc">
+          Optics, cameras, filters, mounts, and control/processing tools used across the deep-sky and general galleries.
+        </p>
+      </div>
+
+      <div class="gear-grid">
+        <div class="gear-group">
+          <h3>
+            <svg class="gear-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"/>
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 3v2M12 19v2M3 12h2M19 12h2"/>
+            </svg>
+            OTAs &amp; Correction Optics
+          </h3>
+          <ul class="gear-list" role="list">
+            <li>
+              <div class="gear-item-name">Stellarvue SVX140T <span class="tag">Primary</span></div>
+              <p class="gear-item-note">140mm apochromatic triplet refractor, paired with Stellarvue's dedicated 0.8&times; focal reducer (-RX, 750mm @ f/5.4) and flattener (-X, 925mm @ f/6.7).</p>
+            </li>
+            <li>
+              <div class="gear-item-name">Askar FRA300 Pro <span class="tag">Primary</span></div>
+              <p class="gear-item-note">60mm aperture, 300mm f/5 quintuplet Petzval astrograph with integrated flat-field correction.</p>
+            </li>
+            <li>
+              <div class="gear-item-name">Sky-Watcher Quattro 200P <span class="tag tag--muted">Classic Workhorse</span></div>
+              <p class="gear-item-note">200mm (8&Prime;) 800mm f/4 Newtonian reflector with dedicated coma corrector, upgraded rigid spider vane, and custom dew/stray-light hood — responsible for over 230 images in the deep-sky catalog.</p>
+            </li>
+            <li>
+              <div class="gear-item-name">Rokinon 135mm f/2</div>
+              <p class="gear-item-note">Fast wide-field telephoto lens with a belt-driven ZWO EAF for large nebula complexes and Milky Way fields.</p>
+            </li>
+            <li>
+              <div class="gear-item-name">Sony FE 90mm f/2.8 Macro G OSS</div>
+              <p class="gear-item-note">Sharp medium-telephoto prime used for wide-field constellations and nightscapes.</p>
+            </li>
+            <li>
+              <div class="gear-item-name">Tamron 70&ndash;300mm f/4.5&ndash;6.3</div>
+              <p class="gear-item-note">Telephoto zoom (stopped down to f/9 @ 300mm) used for my earliest deep-sky images.</p>
+            </li>
+            <li>
+              <div class="gear-item-name">Celestron 2.5&times; Luminos Barlow</div>
+              <p class="gear-item-note">2&Prime; apochromatic Barlow lens for high-magnification planetary and lunar imaging.</p>
+            </li>
+          </ul>
+        </div>
+
+        <div class="gear-group">
+          <h3>
+            <svg class="gear-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 7h3l2-2h6l2 2h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/>
+              <circle cx="12" cy="13" r="3.5"/>
+            </svg>
+            Cameras &amp; Filters
+          </h3>
+          <ul class="gear-list" role="list">
+            <li>
+              <div class="gear-item-name">ZWO ASI2600MM Pro <span class="tag">Primary</span></div>
+              <p class="gear-item-note">Cooled APS-C monochrome CMOS (3.76 &micro;m pixels) for LRGB and narrowband deep-sky imaging.</p>
+            </li>
+            <li>
+              <div class="gear-item-name">ZWO ASI2600MC Pro <span class="tag">Primary</span></div>
+              <p class="gear-item-note">Cooled APS-C one-shot-color CMOS (3.76 &micro;m pixels) for broadband and dualband deep-sky imaging.</p>
+            </li>
+            <li>
+              <div class="gear-item-name">ZWO ASI678MC <span class="tag tag--muted">Planetary</span></div>
+              <p class="gear-item-note">High-speed color CMOS (2.0 &micro;m pixels) paired with the 2.5&times; Luminos Barlow for planets and lunar detail.</p>
+            </li>
+            <li>
+              <div class="gear-item-name">Sony &alpha;7C (ILCE-7C)</div>
+              <p class="gear-item-note">Full-frame mirrorless camera used for early deep-sky work, auroras, and wide-field night photography.</p>
+            </li>
+            <li>
+              <div class="gear-item-name">Antlia "Dark" LRGB &amp; EDGE 4.5nm SHO</div>
+              <p class="gear-item-note">Broadband luminance/RGB and 4.5nm SII, H&alpha;, and OIII narrowband filter sets in a ZWO EFW.</p>
+            </li>
+            <li>
+              <div class="gear-item-name">Antlia ALP-T 5nm &amp; Svbony 7nm Dualband</div>
+              <p class="gear-item-note">H&alpha; + OIII dualband filters for cutting through suburban light pollution with OSC cameras.</p>
+            </li>
+          </ul>
+        </div>
+
+        <div class="gear-group">
+          <h3>
+            <svg class="gear-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="12" rx="2"/>
+              <path d="M8 20h8M12 16v4"/>
+            </svg>
+            Mounts, Control &amp; Software
+          </h3>
+          <ul class="gear-list" role="list">
+            <li>
+              <div class="gear-item-name">Sky-Watcher EQ6-R Pro <span class="tag">Primary</span></div>
+              <p class="gear-item-note">Belt-driven equatorial mount carrying the Stellarvue SVX140T (and previously the Quattro 200P).</p>
+            </li>
+            <li>
+              <div class="gear-item-name">ZWO AM3N <span class="tag">Primary</span></div>
+              <p class="gear-item-note">Compact harmonic-drive equatorial mount carrying the Askar FRA300 Pro or Rokinon 135mm rig.</p>
+            </li>
+            <li>
+              <div class="gear-item-name">ZWO EFW, EAF &amp; Guiding</div>
+              <p class="gear-item-note">Electronic filter wheel, electronic auto focusers (including belt-drive adaptation for camera lenses), guide scopes, and ZWO guide cameras.</p>
+            </li>
+            <li>
+              <div class="gear-item-name">Acquisition &amp; Control</div>
+              <p class="gear-item-note">N100 Mini PC running Gentoo Linux with KStars / EKOS / INDI, operating both mounts and imaging trains in parallel from a single INDI server.</p>
+            </li>
+            <li>
+              <div class="gear-item-name">Image Processing</div>
+              <p class="gear-item-note">PixInsight (WBPP, BlurXTerminator, StarXTerminator) and Siril for calibration, stacking, stretching, and color/narrowband blending.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="photo-strip">
+        <figure class="photo-card">
+          <img
+            src="img/field-station.webp"
+            alt="Backyard dual-rig field station with portable monitor, keyboard, battery pack, Stellarvue SVX140T, and Askar FRA300 Pro"
+            width="750"
+            height="1000"
+            loading="lazy"
+          >
+          <figcaption>Both primary rigs deployed together with the portable field control station and battery power.</figcaption>
+        </figure>
+        <figure class="photo-card">
+          <img
+            src="img/quattro-200p-snow.webp"
+            alt="Sky-Watcher Quattro 200P Newtonian telescope on an EQ6-R Pro mount set up in snow at dusk"
+            width="750"
+            height="1000"
+            loading="lazy"
+          >
+          <figcaption>The Sky-Watcher Quattro 200P f/4 Newtonian on the EQ6-R Pro during a winter imaging session.</figcaption>
+        </figure>
+        <figure class="photo-card">
+          <img
+            src="img/rokinon-135-am3n.webp"
+            alt="Rokinon 135mm f/2 lens with belt-driven electronic autofocuser and guide scope mounted on a ZWO AM3N"
+            width="750"
+            height="1000"
+            loading="lazy"
+          >
+          <figcaption>Wide-field Rokinon 135mm f/2 with belt-driven ZWO EAF and guide scope on the AM3N.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="writing">
+      <div class="section-header">
+        <p class="eyebrow">From the Blog</p>
+        <h2>Astrophotography Write-Ups</h2>
+        <p class="section-desc">
+          Technical notes, periodic deep-sky image surveys, and hardware deep dives on <a href="https://ben.land/">ben.land</a>.
+        </p>
+      </div>
+
+      <ul class="post-list" role="list">
+        <li>
+          <a href="https://ben.land/post/2026/08/22/ekos-indi-dual-rigs/">Operating two astrophotography rigs from one machine with EKOS+INDI</a>
+          <span class="date">2026/08/22</span>
+        </li>
+        <li>
+          <a href="https://ben.land/post/2025/12/30/deep-sky-images-vol-three/">Deep-sky images vol. 3: a refined technique for higher quality results</a>
+          <span class="date">2025/12/30</span>
+        </li>
+        <li>
+          <a href="https://ben.land/post/2024/10/13/deep-sky-images-vol-two/">Deep-sky images vol. 2: galaxy edition</a>
+          <span class="date">2024/10/13</span>
+        </li>
+        <li>
+          <a href="https://ben.land/post/2024/09/28/deep-sky-images-vol-one/">Deep-sky images vol. 1: from the Philadelphia suburbs</a>
+          <span class="date">2024/09/28</span>
+        </li>
+        <li>
+          <a href="https://ben.land/post/2023/12/24/astrophotography-with-light-pollution/">Astrophotography from light polluted skies</a>
+          <span class="date">2023/12/24</span>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <hr>
+    Copyright 2020-2026 Benjamin J. Land
+  </footer>
+</body>
+</html>
