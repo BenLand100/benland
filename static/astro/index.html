@@ -330,6 +330,7 @@
       transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
+    .gallery-card:has(.gallery-card-link:focus-visible),
     .gallery-card:has(.cta-link:focus-visible) {
       border-color: var(--accent);
     }
@@ -372,7 +373,7 @@
       opacity: 1;
     }
 
-    .gallery-card:hover .gallery-media img {
+    .gallery-card:hover:not(:has(.cta-link:hover)) .gallery-media img {
       transform: scale(1.03);
     }
 
@@ -398,6 +399,10 @@
 
     .gallery-caption.is-visible {
       opacity: 1;
+    }
+
+    .gallery-card:hover:not(:has(.cta-link:hover)) .gallery-caption.is-visible {
+      border-color: var(--accent-border);
     }
 
     .gallery-badge {
@@ -434,7 +439,25 @@
       font-size: 0.95rem;
     }
 
+    .gallery-card-link {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .gallery-card-link:hover {
+      color: inherit;
+    }
+
+    .gallery-card-link::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+
     .cta-link {
+      position: relative;
+      z-index: 2;
       margin-top: auto;
       display: inline-flex;
       align-items: center;
@@ -452,14 +475,7 @@
       transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
 
-    .cta-link::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-    }
-
-    .cta-link:hover,
-    .gallery-card:hover .cta-link {
+    .cta-link:hover {
       background: #0384c2;
       color: #ffffff;
       border-color: var(--accent-hover);
@@ -471,8 +487,7 @@
       border-color: var(--accent-border);
     }
 
-    .cta-link--blue:hover,
-    .gallery-card:hover .cta-link--blue {
+    .cta-link--blue:hover {
       background: rgba(77, 168, 212, 0.26);
       color: #e0f2fe;
       border-color: var(--accent-hover);
@@ -483,8 +498,7 @@
       transition: transform 0.15s ease;
     }
 
-    .cta-link:hover .cta-arrow,
-    .gallery-card:hover .cta-arrow {
+    .cta-link:hover .cta-arrow {
       transform: translateX(3px);
     }
 
@@ -781,7 +795,7 @@
             <span class="gallery-caption" aria-hidden="true"></span>
           </div>
           <div class="gallery-body">
-            <h2>Deep-Sky 3D Gallery</h2>
+            <h2><a class="gallery-card-link" href="https://ben.land/deepsky/">Deep-Sky 3D Gallery</a></h2>
             <p>
               Explore over 270 plate-solved deep-sky images projected onto an interactive 3D celestial sphere. Pan and zoom the night sky to compare true angular scales, toggle DSO catalog overlays, filter by telescope or camera, and inspect full-resolution frames.
             </p>
@@ -806,7 +820,7 @@
             <span class="gallery-caption" aria-hidden="true"></span>
           </div>
           <div class="gallery-body">
-            <h2>General Astro &amp; Misc Gallery</h2>
+            <h2><a class="gallery-card-link" href="https://immich.ben.land/share/C0HEi5rSDIGh38n8l3MGSIBTWWiMLH8QgzF-V-IqPn5E6aDfskwJT8bKreeBRYKCFgs">General Astro &amp; Misc Gallery</a></h2>
             <p>
               Everything that doesn't belong on a plate-solved deep-sky map: the Moon, planets, comets, auroras, wide-field nightscapes, telescope &amp; rig photos, and other space-adjacent captures, along with all the deep-sky images as well.
             </p>
@@ -1185,6 +1199,7 @@
         const baseImg = wrap.querySelector('.gallery-slide-base');
         const nextImg = wrap.querySelector('.gallery-slide-next');
         const caption = wrap.querySelector('.gallery-caption');
+        const cardLink = wrap.closest('.gallery-card')?.querySelector('.gallery-card-link');
         let deck = shuffle(items);
         let index = 0;
         let busy = false;
@@ -1207,6 +1222,13 @@
             // Force layout before triggering opacity transition
             void nextImg.offsetWidth;
             nextImg.classList.add('is-visible');
+
+            if (cardLink && item.href) {
+              cardLink.href = item.href;
+              cardLink.title = item.label
+                ? `View ${item.label}`
+                : 'View currently displayed image';
+            }
 
             if (caption) {
               if (item.label) {
@@ -1254,12 +1276,14 @@
           const cols = parseCsvLine(lines[i]);
           const file = (cols[fileIdx] || '').trim();
           if (!file) continue;
-          const stem = file.replace(/^images\//, '').replace(/\.[^.]+$/, '');
+          const filename = file.split(/[\\/]/).pop();
+          const stem = filename.replace(/\.[^.]+$/, '');
           const cat = catIdx !== -1 ? (cols[catIdx] || '').trim() : '';
           const name = nameIdx !== -1 ? (cols[nameIdx] || '').trim() : '';
           const label = name && cat && !name.includes(cat) ? `${cat} · ${name}` : (name || cat);
           items.push({
             src: `${CONFIG.deepskyBase}/thumbs/${encodeURIComponent(stem)}.jpg`,
+            href: `${CONFIG.deepskyBase}/#img=${encodeURIComponent(filename)}`,
             label,
           });
         }
@@ -1268,6 +1292,7 @@
 
       async function loadImmichItems() {
         const key = encodeURIComponent(CONFIG.immichShareKey);
+        const shareUrl = `${CONFIG.immichBase}/share/${key}`;
         const meRes = await fetch(`${CONFIG.immichBase}/api/shared-links/me?key=${key}`);
         if (!meRes.ok) return [];
         const data = await meRes.json();
@@ -1279,6 +1304,7 @@
             .filter((a) => a && a.id && a.type === 'IMAGE')
             .map((a) => ({
               src: `${CONFIG.immichBase}/api/assets/${encodeURIComponent(a.id)}/thumbnail?size=preview&key=${key}`,
+              href: `${shareUrl}/photos/${encodeURIComponent(a.id)}`,
               label: '',
             }));
         }
@@ -1312,8 +1338,10 @@
           const isImage = Array.isArray(bucket.isImage) ? bucket.isImage : [];
           for (let i = 0; i < bucket.id.length; i++) {
             if (isImage.length && !isImage[i]) continue;
+            const id = bucket.id[i];
             items.push({
-              src: `${CONFIG.immichBase}/api/assets/${encodeURIComponent(bucket.id[i])}/thumbnail?size=preview&key=${key}`,
+              src: `${CONFIG.immichBase}/api/assets/${encodeURIComponent(id)}/thumbnail?size=preview&key=${key}`,
+              href: `${shareUrl}/photos/${encodeURIComponent(id)}`,
               label: '',
             });
           }
